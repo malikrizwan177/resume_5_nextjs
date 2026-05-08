@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #2B1D38;
+  --primary-dark: #120918;
+  --secondary: #695D8C;
+  --muted: #bfc0d4;
+}
+
+@font-face {
+  font-family: "InterLocal";
+  src: url("/fonts/inter/Inter-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LexendExaLocal";
+  src: url("/fonts/lexendexa/LexendExa-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--primary-dark);
+  color: white;
+  font-family: "InterLocal", Arial, sans-serif;
+}
+
+button,
+a,
+input,
+textarea {
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease,
+    opacity 180ms ease, transform 180ms ease;
+}
+
+.bg-primary {
+  background: var(--primary);
+}
+
+.bg-primary-dark {
+  background: var(--primary-dark);
+}
+
+.text-secondary {
+  color: var(--secondary);
+}
+
+.border-secondary {
+  border-color: var(--secondary);
+}
+
+.text-gradient {
+  background: linear-gradient(to top right, #6d71b9, #d078d0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.background-gradient {
+  background: linear-gradient(to top right, #55599a, #b969b9);
+}
+
+.hero-name {
+  font-family: "LexendExaLocal", Arial, sans-serif;
+}
+
+.hero-backdrop {
+  isolation: isolate;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 74%, transparent);
+  opacity: 0.42;
+}
+
+.hero-aurora {
+  position: absolute;
+  inset: -30% -18%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 74% 42%, rgba(208, 120, 208, 0.26), transparent 27%),
+    radial-gradient(circle at 18% 26%, rgba(109, 113, 185, 0.22), transparent 28%),
+    linear-gradient(115deg, transparent 16%, rgba(105, 93, 140, 0.26) 36%, transparent 58%),
+    linear-gradient(70deg, transparent 20%, rgba(184, 105, 184, 0.18) 48%, transparent 72%),
+    linear-gradient(155deg, transparent 30%, rgba(85, 89, 154, 0.22) 56%, transparent 78%);
+  filter: blur(18px);
+  opacity: 0.78;
+  transform: translate3d(-2%, 0, 0);
+  animation: hero-aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.hero-pointer-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    circle at var(--hero-x, 72%) var(--hero-y, 42%),
+    rgba(255, 255, 255, 0.1),
+    rgba(208, 120, 208, 0.085) 14%,
+    transparent 32%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.72;
+  pointer-events: none;
+  transition: background 120ms ease;
+}
+
+.hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: auto 5% 8% auto;
+  z-index: 0;
+  width: min(46vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(208, 120, 208, 0.14), transparent 62%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+@keyframes hero-aurora-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0) rotate(-1deg);
+  }
+
+  to {
+    transform: translate3d(3%, 2%, 0) rotate(1deg);
+  }
+}
+
+.services-hover:hover {
+  background: linear-gradient(to top right, #55599a, #b969b9);
+}
+
+.services-hover:hover .services-image-white {
+  display: flex;
+  opacity: 1;
+  visibility: visible;
+}
+
+.services-hover:hover .services-image {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms ease, transform 700ms ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.portfolio-swiper .swiper-slide {
+  height: auto;
+}
+
+.testimonial-swiper .swiper-slide {
+  height: auto;
+}
+
+.portfolio-swiper .swiper-pagination-bullet,
+.testimonial-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.72);
+  opacity: 1;
+}
+
+.portfolio-swiper .swiper-pagination-bullet-active,
+.testimonial-swiper .swiper-pagination-bullet-active {
+  background: var(--secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-aurora {
+    animation: none;
+  }
+
+  .hero-pointer-glow {
+    transition: none;
+  }
+}
+
+form label {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+form input,
+form textarea,
+form select {
+  margin-top: 0.5rem;
+  background: var(--primary-dark);
+  outline: none;
+  padding: 0.65rem 1rem;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
